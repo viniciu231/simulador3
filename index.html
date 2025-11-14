@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado 3</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    background: #fff;
+    padding: 20px;
+    max-width: 750px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 12px #0003;
+}
+.question { font-size: 18px; margin-bottom: 20px; white-space: pre-line; }
+.option {
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+.correct {
+    background: #e8fbea;
+    border-color: #27ae60 !important;
+}
+.wrong {
+    background: #fdeaea;
+    border-color: #c0392b !important;
+}
+button {
+    padding: 12px 20px;
+    border: none;
+    background: #3498db;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover { background: #2980b9; }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div id="quiz-area"></div>
+</div>
+
+<script>
+
+const perguntas = [
+
+/* ==========================
+   QUESTÃO 1
+========================== */
+{
+enunciado: `QUESTÃO 1
+
+De acordo com a ND 3.1, com relação aos postes, marque a alternativa INCORRETA:
+
+A) A CEMIG tem padronizado postes de concreto com seção circular, duplo T e madeira, permitindo ainda a utilização de postes em compósito.
+
+B) Em expansões de rede, a área responsável deve ser consultada para definir o tipo de poste.
+
+C) Em geral, devem ser usados preferencialmente postes de concreto seção circular.
+
+D) Em locais de difícil acesso ou alto índice de abalroamento, NÃO é permitida a instalação de postes em compósito ou madeira.`,
+alternativas: [
+"A CEMIG padroniza concreto, duplo T, madeira e compósito.",
+"Em expansões, consultar área responsável.",
+"Preferencialmente concreto circular.",
+"Não é permitida instalação de compósito/madeira em locais difíceis."
+],
+correta: 3
+},
+
+/* ==========================
+   QUESTÃO 2
+========================== */
+{
+enunciado: `QUESTÃO 2
+
+Segundo a ND 3.1:
+Em postes sem previsão de média tensão, o circuito BT deve ficar a ______ do topo do poste
+e o braço de iluminação pública a ______ da rede secundária.
+
+A) 1,20 m; 1,0 m
+B) 2,40 m; 80 cm
+C) 0,20 m; 1,20 m
+D) 1,80 m; 60 cm`,
+alternativas: [
+"1,20 m; 1,0 m",
+"2,40 m; 80 cm",
+"0,20 m; 1,20 m",
+"1,80 m; 60 cm"
+],
+correta: 0
+},
+
+/* ==========================
+   QUESTÃO 3
+========================== */
+{
+enunciado: `QUESTÃO 3
+
+Sobre postes duplo T:
+
+I – Lado fraco suporta só 50% da carga.
+II – Transformadores devem ser instalados no lado forte.
+III – Se DT 150 daN, lado fraco deve ficar para o eixo da rede.
+
+A) I e II verdadeiras
+B) I e III verdadeiras
+C) II e III verdadeiras
+D) I, II e III verdadeiras`,
+alternativas: [
+"I e II verdadeiras",
+"I e III verdadeiras",
+"II e III verdadeiras",
+"I, II e III verdadeiras"
+],
+correta: 3
+},
+
+/* ==========================
+   QUESTÃO 4
+========================== */
+{
+enunciado: `QUESTÃO 4
+
+Segundo a ND 3.1:
+Instalação de equipamentos em estruturas de ângulo ≤ 30°:
+
+A) Não é permitida; riscos: esquinas, abalroamento
+B) Não é permitida; madeira; descargas atmosféricas
+C) É recomendada; madeira; arco elétrico
+D) É obrigatória; esquina; curto-circuito`,
+alternativas: [
+"Não é permitida; esquinas, abalroamento",
+"Não é permitida; madeira; descargas",
+"É recomendada; madeira; arco elétrico",
+"É obrigatória; esquina; curto-circuito"
+],
+correta: 0
+},
+
+/* ==========================
+   QUESTÃO 5
+========================== */
+{
+enunciado: `QUESTÃO 5
+
+Por que o NBI deve ser compatível com a tensão?
+
+A) Deve ser inferior à tensão nominal.
+B) Deve estar acima das sobretensões possíveis.
+C) Deve coincidir com tensão eficaz.
+D) Só é usado em transmissão.`,
+alternativas: [
+"Deve ser inferior à tensão nominal.",
+"Deve estar acima das sobretensões possíveis.",
+"Deve coincidir com tensão eficaz.",
+"Só é usado em transmissão."
+],
+correta: 1
+},
+
+/* ==========================
+   QUESTÃO 6
+========================== */
+{
+enunciado: `QUESTÃO 6
+
+ND 2.2:
+“As estruturas com postes ______ têm melhor nível de isolamento.”
+
+A) de madeira
+B) de duplo tracionamento
+C) circulares de concreto
+D) estaiados`,
+alternativas: [
+"de madeira",
+"de duplo tracionamento",
+"circulares de concreto",
+"estalados"
+],
+correta: 0
+},
+
+/* ==========================
+   QUESTÃO 7
+========================== */
+{
+enunciado: `QUESTÃO 7
+
+Fim de rede com estais longitudinais:
+
+A) concreto circular — maior / concreto circular — menor  
+B) concreto circular — menor / concreto circular — maior  
+C) duplo T — maior / duplo T — menor  
+D) duplo T — menor / duplo T — maior`,
+alternativas: [
+"Concreto circular maior / concreto circular menor",
+"Concreto circular menor / concreto circular maior",
+"Duplo T maior / duplo T menor",
+"Duplo T menor / duplo T maior"
+],
+correta: 2
+},
+
+/* ==========================
+   QUESTÃO 8
+========================== */
+{
+enunciado: `QUESTÃO 8
+
+Estruturas de derivação RDR:
+
+A) contrário à derivação – 80 m
+B) mesmo sentido – 80 m
+C) contrário – 120 m
+D) mesmo sentido – 120 m`,
+alternativas: [
+"Contrário à derivação – 80 m",
+"Mesmo sentido – 80 m",
+"Contrário – 120 m",
+"Mesmo sentido – 120 m"
+],
+correta: 0
+},
+
+/* ==========================
+   QUESTÃO 9
+========================== */
+{
+enunciado: `QUESTÃO 9
+
+Derivações trifásicas devem ser feitas em postes no mínimo de:
+
+A) máx 10–300 daN
+B) mín 11–300 daN
+C) máx 12–600 daN
+D) mín 12–1000 daN`,
+alternativas: [
+"Máximo 10–300 daN",
+"Mínimo 11–300 daN",
+"Máximo 12–600 daN",
+"Mínimo 12–1000 daN"
+],
+correta: 1
+},
+
+/* ==========================
+   QUESTÃO 10
+========================== */
+{
+enunciado: `QUESTÃO 10
+
+NBI é:
+
+A) distância mínima entre condutor e solo
+B) tensão suportável em impulso atmosférico
+C) usado só para bitola
+D) igual à tensão nominal`,
+alternativas: [
+"Distância mínima condutor–solo",
+"Tensão suportável em impulso atmosférico",
+"Usado só para bitola",
+"É igual à tensão nominal"
+],
+correta: 1
+},
+
+/* ==========================
+   QUESTÃO 11
+========================== */
+{
+enunciado: `QUESTÃO 11
+
+Engastamento dos postes:
+
+I – 11-300 e 12-300 devem ter 1,80 m profundidade aumentada.  
+II – Pode-se usar escora ou concretagem.  
+III – Em locais com abalroamento, NÃO usar concretagem.  
+
+A) I e II  
+B) I e III  
+C) II e III  
+D) I, II e III`,
+alternativas: [
+"I e II",
+"I e III",
+"II e III",
+"I, II e III"
+],
+correta: 2
+},
+
+/* ==========================
+   QUESTÃO 12
+========================== */
+{
+enunciado: `QUESTÃO 12
+
+NBI em redes rurais:
+
+A) Monofásico 300 kV / Trifásico 95 kV  
+B) Monofásico 95 kV / Trifásico 170 kV / madeira até 300 kV  
+C) 200 kV para todas  
+D) Madeira 170 kV / convencionais 300 kV`,
+alternativas: [
+"Monofásico 300 kV / Trifásico 95 kV",
+"Monofásico 95 kV / Trifásico 170 kV / madeira até 300 kV",
+"200 kV para todas",
+"Madeira 170 kV / convencionais 300 kV"
+],
+correta: 1
+},
+
+/* ==========================
+   QUESTÃO 13
+========================== */
+{
+enunciado: `QUESTÃO 13
+
+Vãos contínuos sucessivos devem ser encabeçados a cada:
+
+A) 1500 m – 600 m  
+B) 600 m – 1500 m  
+C) 900 m – 600 m  
+D) 600 m – 900 m`,
+alternativas: [
+"1500 m – 600 m",
+"600 m – 1500 m",
+"900 m – 600 m",
+"600 m – 900 m"
+],
+correta: 0
+},
+
+/* ==========================
+   QUESTÃO 16
+========================== */
+{
+enunciado: `QUESTÃO 16
+
+Estruturas padrão:
+
+A) Estrutura N é trifásica; U é fim de rede  
+B) 1,2,3,4 = diferentes cruzetas → redes trifásicas  
+C) Estrutura U é subterrânea  
+D) Estrutura N é ancoragem pesada`,
+alternativas: [
+"Estrutura N é trifásica; U fim de rede",
+"1,2,3,4 = cruzetas em redes trifásicas",
+"Estrutura U é subterrânea",
+"N é ancoragem pesada"
+],
+correta: 1
+},
+
+/* ==========================
+   QUESTÃO 18
+========================== */
+{
+enunciado: `QUESTÃO 18
+
+I – Fim de rede: cabos são fixados por ancoragem  
+II – Tangente é usada em trechos retos  
+III – Fim de rede primária usa isolador de pino  
+IV – Derivação em multiplexado só com caixa de derivação  
+
+A) apenas I e II  
+B) apenas I e III  
+C) apenas II e III  
+D) apenas II e IV  
+E) apenas III e IV`,
+alternativas: [
+"Apenas I e II",
+"Apenas I e III",
+"Apenas II e III",
+"Apenas II e IV",
+"Apenas III e IV"
+],
+correta: 0
+}
+
+]; // FIM DAS PERGUNTAS
+
+let indice = 0;
+
+function carregarPergunta() {
+    const area = document.getElementById("quiz-area");
+    const q = perguntas[indice];
+
+    let html = `<div class='question'><strong>${q.enunciado}</strong></div>`;
+
+    q.alternativas.forEach((alt, i) => {
+        html += `<div class='option' onclick='verificar(${i}, this)'>${alt}</div>`;
+    });
+
+    area.innerHTML = html;
+}
+
+function verificar(sel, elemento) {
+    const correta = perguntas[indice].correta;
+
+    const opcoes = document.querySelectorAll('.option');
+    opcoes.forEach(o => o.style.pointerEvents = "none");
+
+    if (sel === correta) {
+        elemento.classList.add("correct");
+    } else {
+        elemento.classList.add("wrong");
+        opcoes[correta].classList.add("correct");
+    }
+
+    document.getElementById("quiz-area").innerHTML += `<button onclick="proxima()">Próximo</button>`;
+}
+
+function proxima() {
+    indice++;
+    if (indice < perguntas.length) carregarPergunta();
+    else document.getElementById("quiz-area").innerHTML = "<h2>Simulado Finalizado!</h2>";
+}
+
+carregarPergunta();
+
+</script>
+</body>
+</html>
